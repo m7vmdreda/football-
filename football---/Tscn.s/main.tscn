@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://c38a278ss1fr1"]
+
+[ext_resource type="PackedScene" uid="uid://c0ue0edbyo0qw" path="res://Tscn.s/player.tscn" id="1_gjhmw"]
+[ext_resource type="PackedScene" uid="uid://3uaucqo2wel6" path="res://Tscn.s/ball.tscn" id="2_yhjb5"]
+[ext_resource type="PackedScene" uid="uid://d3by62lt762ov" path="res://Tscn.s/enemy.tscn" id="3_br58x"]
+[ext_resource type="Script" uid="uid://chyo0rsckldee" path="res://GD.s/goal.gd" id="4_d5go7"]
+[ext_resource type="Script" uid="uid://dw8jplgtwslpu" path="res://GD.s/goal_2.gd" id="5_4nada"]
+[ext_resource type="Script" uid="uid://col0i5t6fu207" path="res://GD.s/score.gd" id="6_t8lfj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gyh6h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjhmw"]
+albedo_color = Color(1.4258735e-06, 0.29476893, 0.008334273, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhjb5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gyh6h"]
+
+[sub_resource type="Sky" id="Sky_gjhmw"]
+sky_material = SubResource("ProceduralSkyMaterial_gyh6h")
+
+[sub_resource type="Environment" id="Environment_yhjb5"]
+background_mode = 2
+sky = SubResource("Sky_gjhmw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhjb5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_br58x"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d5go7"]
+font_size = 30
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8lfj"]
+albedo_color = Color(0.1882353, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xifnu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4nada"]
+size = Vector3(3.3702393, 1, 1)
+
+[node name="Main" type="Node3D" unique_id=1196257290]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=271048101]
+transform = Transform3D(28.699795, 0, 0, 0, 0.09500266, 0, 0, 0, 31.1562, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2140946976]
+transform = Transform3D(5.790886, 0, 0, 0, 1, 0, 0, 0, 3.0639596, 0, 0, 0)
+shape = SubResource("BoxShape3D_gyh6h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1439921427]
+transform = Transform3D(5.7600007, 0, 0, 0, 0.9999997, 0, 0, 0, 3.060001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_gjhmw")
+mesh = SubResource("BoxMesh_yhjb5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=972050953]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1984792639]
+environment = SubResource("Environment_yhjb5")
+
+[node name="Player" parent="." unique_id=1468836246 instance=ExtResource("1_gjhmw")]
+transform = Transform3D(0.029369617, 0, -0.99956864, 0, 1, 0, 0.99956864, 0, 0.029369617, 7.2866163, 1.1483603, 5.782209)
+
+[node name="Ball" parent="." unique_id=610986641 groups=["Ball"] instance=ExtResource("2_yhjb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5.8631716)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1077138201]
+transform = Transform3D(1, 0, 0, 0, 0.7228105, 0.69104636, 0, -0.69104636, 0.7228105, 0, 10.375635, 23.272488)
+
+[node name="walls" type="StaticBody3D" parent="." unique_id=930253763]
+
+[node name="walll1" type="CollisionShape3D" parent="walls" unique_id=636120245]
+transform = Transform3D(40, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.358, -16.1)
+shape = SubResource("BoxShape3D_yhjb5")
+
+[node name="wall 1" type="MeshInstance3D" parent="walls" unique_id=1148884895]
+transform = Transform3D(40, 0, 0, 0, 3.052, 0, 0, 0, 0.291, 0, 1.357522, -16.147766)
+mesh = SubResource("BoxMesh_br58x")
+
+[node name="wall 2" type="MeshInstance3D" parent="walls" unique_id=183627508]
+transform = Transform3D(40, 0, 0, 0, 2, 0, 0, 0, 0.29, 0, 1.357522, 20.861588)
+mesh = SubResource("BoxMesh_br58x")
+
+[node name="wall 3" type="MeshInstance3D" parent="walls" unique_id=1936251562]
+transform = Transform3D(-0.06632023, 0, -0.27199963, 0, 2.84, 0, 39.999947, 0, -0.0004509776, -18.452255, 1.357522, 2.3574152)
+mesh = SubResource("BoxMesh_br58x")
+
+[node name="wall 4" type="MeshInstance3D" parent="walls" unique_id=1414699420]
+transform = Transform3D(0.14550932, 0, 0.27154964, 0, 2.839884, 0, -37.218807, 0, 0.0010616407, 18.6183, 1.357522, 2.3051882)
+mesh = SubResource("BoxMesh_br58x")
+
+[node name="walll2" type="CollisionShape3D" parent="walls" unique_id=1224535807]
+transform = Transform3D(40, 0, 0, 0, 2.84, 0, 0, 0, 0.27, 0, 1.358, 20.86)
+shape = SubResource("BoxShape3D_yhjb5")
+
+[node name="walll3" type="CollisionShape3D" parent="walls" unique_id=713016929]
+transform = Transform3D(-0.06981544, 0, -0.2699996, 0, 2.84, 0, 39.99994, 0, -0.00047125426, -18.4, 1.5719492, 2.357)
+shape = SubResource("BoxShape3D_yhjb5")
+
+[node name="walll4" type="CollisionShape3D" parent="walls" unique_id=689027747]
+transform = Transform3D(-0.06492836, 0, -0.2699996, 0, 2.84, 0, 37.199944, 0, -0.00047125426, 18.61, 1.358, 2.357)
+shape = SubResource("BoxShape3D_yhjb5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1462031774]
+
+[node name="shotbar" type="ProgressBar" parent="CanvasLayer" unique_id=389141963]
+offset_left = 6.0
+offset_top = 702.0
+offset_right = 276.0
+offset_bottom = 729.0
+scale = Vector2(1, 0.44)
+size_flags_vertical = 8
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=682502795]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0:0"
+label_settings = SubResource("LabelSettings_d5go7")
+
+[node name="Enemy" parent="." unique_id=1654682427 instance=ExtResource("3_br58x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.369881, 1.103693, 5.0847836)
+
+[node name="GoalPlayer" type="Area3D" parent="." unique_id=962342014]
+transform = Transform3D(0.28887892, 0, 0, 0, 3.1993387, 0, 0, 0, 5.475462, -10.280528, 1.7224259, 4.189505)
+script = ExtResource("4_d5go7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GoalPlayer" unique_id=814023053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000007, -22.98406, 0, 0.050623912)
+material_override = SubResource("StandardMaterial3D_t8lfj")
+mesh = SubResource("BoxMesh_xifnu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalPlayer" unique_id=1373204024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000035, -21.645994, 0.028456211, 0.0499391)
+shape = SubResource("BoxShape3D_4nada")
+
+[node name="GOAL2" type="Area3D" parent="." unique_id=2143273208]
+transform = Transform3D(-0.28887233, 0, 0.037078887, 0, 3.1993387, 0, -0.0019562421, 0, -5.475338, 10.900004, 1.7224259, 5.3059797)
+script = ExtResource("5_4nada")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GOAL2" unique_id=204669774]
+transform = Transform3D(1.0000002, 0, -5.9604645e-08, 0, 1, 0, 4.656613e-10, 0, 1.000001, -22.984774, 0, 0.0498171)
+material_override = SubResource("StandardMaterial3D_t8lfj")
+mesh = SubResource("BoxMesh_xifnu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GOAL2" unique_id=1200342592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000035, -21.645994, 0.028456211, 0.0499391)
+shape = SubResource("BoxShape3D_4nada")
+
+[node name="score" type="Node3D" parent="." unique_id=1273603539]
+script = ExtResource("6_t8lfj")
+
+[connection signal="body_entered" from="GoalPlayer" to="GoalPlayer" method="_on_body_entered"]
+[connection signal="body_entered" from="GOAL2" to="GOAL2" method="_on_body_entered"]

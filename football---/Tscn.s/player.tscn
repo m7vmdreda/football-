@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c0ue0edbyo0qw"]
+
+[ext_resource type="Script" uid="uid://c60xetmn6mnjy" path="res://GD.s/player.gd" id="1_h4ljy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wmw5k"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h4ljy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4ljy"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85px3"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1468836246]
+script = ExtResource("1_h4ljy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=69872732]
+mesh = SubResource("CapsuleMesh_wmw5k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1209935769]
+shape = SubResource("CapsuleShape3D_h4ljy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1185038537]
+transform = Transform3D(0.0032068174, 0, -0.6907334, 0, 0.11533643, 0, 0.07295157, 0, 0.030363377, 0.025657177, 0.49070185, 0.52898645)
+material_override = SubResource("StandardMaterial3D_h4ljy")
+mesh = SubResource("BoxMesh_85px3")

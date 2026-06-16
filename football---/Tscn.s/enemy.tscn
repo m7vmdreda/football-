@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d3by62lt762ov"]
+
+[ext_resource type="Script" uid="uid://w4tna11h3bvy" path="res://GD.s/enemy.gd" id="1_534k0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p87e"]
+albedo_color = Color(0.9607843, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ve3vw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nr36x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_buox0"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1654682427]
+script = ExtResource("1_534k0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=232737045]
+material_override = SubResource("StandardMaterial3D_8p87e")
+mesh = SubResource("CapsuleMesh_ve3vw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2070516971]
+shape = SubResource("CapsuleShape3D_nr36x")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1975101074]
+transform = Transform3D(0.1288347, 0, 0, 0, 0.12983873, 0, 0, 0, 0.81721276, 0.4361905, 0.4487182, -0.057134032)
+mesh = SubResource("BoxMesh_buox0")

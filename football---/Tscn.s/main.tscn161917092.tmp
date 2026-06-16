@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c38a278ss1fr1"]
+
+[ext_resource type="PackedScene" uid="uid://c0ue0edbyo0qw" path="res://Tscn.s/player.tscn" id="1_gjhmw"]
+[ext_resource type="PackedScene" uid="uid://3uaucqo2wel6" path="res://Tscn.s/ball.tscn" id="2_yhjb5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gyh6h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjhmw"]
+albedo_color = Color(1.4258735e-06, 0.29476893, 0.008334273, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhjb5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gyh6h"]
+
+[sub_resource type="Sky" id="Sky_gjhmw"]
+sky_material = SubResource("ProceduralSkyMaterial_gyh6h")
+
+[sub_resource type="Environment" id="Environment_yhjb5"]
+background_mode = 2
+sky = SubResource("Sky_gjhmw")
+
+[node name="Main" type="Node3D" unique_id=1196257290]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=271048101]
+transform = Transform3D(28.699795, 0, 0, 0, 0.09500266, 0, 0, 0, 31.1562, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2140946976]
+transform = Transform3D(5.790886, 0, 0, 0, 1, 0, 0, 0, 3.0639596, 0, 0, 0)
+shape = SubResource("BoxShape3D_gyh6h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1439921427]
+transform = Transform3D(5.7600007, 0, 0, 0, 0.9999997, 0, 0, 0, 3.060001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_gjhmw")
+mesh = SubResource("BoxMesh_yhjb5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=972050953]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1984792639]
+environment = SubResource("Environment_yhjb5")
+
+[node name="Player" parent="." unique_id=1468836246 instance=ExtResource("1_gjhmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1483603, 0)
+speed = null
+
+[node name="Ball" parent="." unique_id=610986641 instance=ExtResource("2_yhjb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1077138201]
+transform = Transform3D(1, 0, 0, 0, 0.78612673, 0.6180654, 0, -0.6180654, 0.78612673, 0, 8.89332, 11)

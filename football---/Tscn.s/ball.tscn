@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3uaucqo2wel6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vyp0b"]
+bounce = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_vyp0b"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_046xe"]
+
+[node name="Ball" type="RigidBody3D" unique_id=610986641]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mass = 0.45
+physics_material_override = SubResource("PhysicsMaterial_vyp0b")
+linear_damp = 0.3
+angular_damp = 0.8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=431906062]
+mesh = SubResource("SphereMesh_vyp0b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1897069155]
+shape = SubResource("SphereShape3D_046xe")
